@@ -1,0 +1,24 @@
+name: GITHUB REPO CREATOR APP CI/CD - Backend
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create folder in apps_backup
+        run: mkdir -p /home/administrator/apps_backup/githubcreator_backend
+
+      - name: Copy repository files to server
+        run: cp -rf * /home/administrator/apps_backup/githubcreator_backend
+        # Step 4 - Deploy (only if your runner and target are different)
+      - name: Run deploy script
+        run: |
+          /bin/bash   /home/administrator/autoDeploy.sh backend githubcreator_backend 8080
